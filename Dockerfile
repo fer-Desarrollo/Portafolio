@@ -1,22 +1,28 @@
 FROM php:7.4-apache
 
-# Habilitar mod_rewrite para .htaccess
+# Habilitar mod_rewrite
 RUN a2enmod rewrite
 
 # Instalar extensión mysqli
 RUN docker-php-ext-install mysqli
 
-# Permitir .htaccess y variables de entorno
+# Permitir .htaccess
 RUN echo '<Directory /var/www/html/>\n    AllowOverride All\n</Directory>' > /etc/apache2/conf-available/ci3.conf \
     && a2enconf ci3
 
-# Copiar proyecto al contenedor
+# Copiar proyecto
 COPY . /var/www/html/
 
-# Permisos de escritura para sesiones y logs
+# Permisos
 RUN chown -R www-data:www-data /var/www/html
 
-# Puerto dinámico de Render (Render inyecta $PORT, pero Apache por defecto usa 80; Render lo mapea automáticamente)
-EXPOSE 80
+# ⚠️ CLAVE: Hacer que Apache escuche en el puerto que Render asigna (por defecto 10000)
+# Render inyecta la variable PORT, Apache debe escuchar en ese puerto en 0.0.0.0
+RUN echo 'Listen 10000' > /etc/apache2/ports.conf
+
+# Asegurar que el VirtualHost también apunte al puerto 10000
+RUN sed -i 's/<VirtualHost \*:80>/<VirtualHost *:10000>/' /etc/apache2/sites-available/000-default.conf
+
+EXPOSE 10000
 
 CMD ["apache2-foreground"]
