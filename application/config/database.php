@@ -75,7 +75,6 @@ $query_builder = TRUE;
 
 
 
-
 $db['default'] = array(
     'dsn'      => '',
     'hostname' => getenv('DB_HOST') ?: 'localhost',
@@ -91,9 +90,13 @@ $db['default'] = array(
     'char_set' => 'utf8mb4',
     'dbcollat' => 'utf8mb4_general_ci',
     'swap_pre' => '',
-    'encrypt'  => FALSE,
+	'encrypt' => array(
+		'ssl_ca' => '/var/www/html/ca.pem',
+		'ssl_verify' => FALSE,
+	),
     'compress' => FALSE,
     'stricton' => FALSE,
     'failover' => array(),
     'save_queries' => TRUE
 );
+
