@@ -91,8 +91,12 @@ $db['default'] = array(
     'char_set' => 'utf8mb4',
     'dbcollat' => 'utf8mb4_general_ci',
     'swap_pre' => '',
-    'encrypt'  => getenv('DB_HOST') ? array(
-        'ssl_ca' => '/var/www/html/ca.pem',
+    'encrypt' => getenv('DB_HOST') ? array(
+        'ssl_key'    => '',
+        'ssl_cert'   => '',
+        'ssl_ca'     => '/var/www/html/ca.pem',
+        'ssl_capath' => '',
+        'ssl_cipher' => 'AES128-SHA256',
         'ssl_verify' => FALSE,
     ) : FALSE,
     'compress' => FALSE,
